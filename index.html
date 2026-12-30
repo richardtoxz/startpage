@@ -238,6 +238,10 @@
             claude: { name: 'Claude', copyQuery: true, buildUrl: q => `https://claude.ai/new?q=${q}` }
         };
 
+        const ENGINE_KEY = 'searchEngineV1';
+        function getSavedEngine() { try { const e = localStorage.getItem(ENGINE_KEY); return Object.keys(SEARCH_ENGINES).includes(e) ? e : null; } catch { return null; } }
+        function saveEngine(e) { try { localStorage.setItem(ENGINE_KEY, e); } catch { } }
+
         const PREFIX_SHORTCUTS = [
             { re: /^(g)\s+/i, handler: q => `https://www.google.com/search?q=${encodeURIComponent(q.replace(/^(g)\s+/i, ''))}` },
             { re: /^(yt)\s+/i, handler: q => `https://www.youtube.com/results?search_query=${encodeURIComponent(q.replace(/^(yt)\s+/i, ''))}` },
@@ -795,18 +799,23 @@
             const searchEngineMenu = document.getElementById('search-engine-menu');
             const searchEngineOptions = document.querySelectorAll('.search-engine-option');
             searchEngineToggle.addEventListener('click', (e) => { e.stopPropagation(); searchEngineMenu.classList.toggle('active'); searchEngineToggle.classList.toggle('active'); });
+            function selectEngine(engine) {
+                currentSearchEngine = engine;
+                engineChosen = true;
+                searchEngineToggle.querySelector('.search-engine-icon').innerHTML =
+                    document.querySelector(`[data-engine="${engine}"] .engine-icon`).innerHTML;
+                updatePlaceholder();
+            }
+            const savedEngine = getSavedEngine();
+            if (savedEngine) selectEngine(savedEngine);
             searchEngineOptions.forEach(option => {
                 option.addEventListener('click', e => {
                     e.stopPropagation();
                     const engine = option.getAttribute('data-engine');
-                    currentSearchEngine = engine;
-                    const mainIcon = searchEngineToggle.querySelector('.search-engine-icon');
-                    const selectedIcon = option.querySelector('.engine-icon').innerHTML;
-                    mainIcon.innerHTML = selectedIcon;
+                    selectEngine(engine);
+                    saveEngine(engine);
                     searchEngineMenu.classList.remove('active');
                     searchEngineToggle.classList.remove('active');
-                    engineChosen = true;
-                    updatePlaceholder();
                     searchInput.focus();
                 });
             });
