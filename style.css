@@ -6,6 +6,8 @@
     --bookmark-bg: #848282;
     --bookmark-icon-bg: #9a9696;
     --text-color: #ffffff;
+    --icon-color: #000000;
+    --icon-filter: brightness(0);
     --main-font: 'Playwrite US Modern', Helvetica, sans-serif;
     --transition-fast: .35s cubic-bezier(.4,0,.2,1);
 }
@@ -126,7 +128,7 @@ body {
     display: flex;
     flex-shrink: 0;
     margin-right: 10px;
-    color: #dddddd;
+    color: var(--icon-color);
     cursor: text;
 }
 
@@ -244,7 +246,6 @@ body {
 .search-engine-option .engine-icon svg {
     width: 24px;
     height: 24px;
-    fill: #333;
 }
 
 .search-engine-option .engine-name {
@@ -377,7 +378,12 @@ body {
 .bookmark-icon svg {
     width: 18px;
     height: 18px;
-    fill: white;
+}
+
+.bookmark-icon svg path,
+.search-engine-icon svg path,
+.engine-icon svg path {
+    fill: var(--icon-color);
 }
 
 .bookmark-item:first-child .bookmark-plus {
@@ -387,7 +393,7 @@ body {
     left: var(--bm-pad);
     font-family: var(--main-font);
     font-weight: normal;
-    color: var(--text-color);
+    color: var(--icon-color);
     font-size: 15px;
     text-align: center;
     line-height: 24px;
@@ -431,16 +437,12 @@ body {
     width:18px; 
     height:18px; 
     display:block; 
-    filter: brightness(0) invert(1);
+    filter: var(--icon-filter);
 }
 
-body.theme-dark .bookmark-icon img.mono-icon,
-body.theme-preview-dark .bookmark-icon img.mono-icon { 
-    filter: brightness(0) invert(1);
-}
-
-body.theme-preview-light .bookmark-icon img.mono-icon { 
-    filter: brightness(0) invert(0);
+/* Favicons coloridos de outros sites: tons de cinza, pois a silhueta viraria um borrão */
+.bookmark-icon img.bm-favicon:not(.mono-icon) {
+    filter: grayscale(1);
 }
 
 .theme-toggle {
@@ -476,7 +478,7 @@ body.theme-preview-light .bookmark-icon img.mono-icon {
     position: absolute;
     padding-top: 6.5px;
     transition: all 0.6s ease-in-out;
-    color: #4a5568;
+    color: var(--icon-color);
 }
 
 .theme-toggle .icon svg {
@@ -646,7 +648,7 @@ body.theme-preview-light .bookmark-icon img.mono-icon {
 .responsive-free-layout .add-bookmark-container,
 .responsive-free-layout .bookmarks-container { position:static !important; left:auto !important; top:auto !important; }
 
-body.theme-dark { --bg-color:#0f1115; --search-bg:#1e232b; --bookmark-bg:#1c2229; --bookmark-icon-bg:#2b333d; --text-color:#f0f3f7;  color:var(--text-color); }
+body.theme-dark { --bg-color:#0f1115; --search-bg:#1e232b; --bookmark-bg:#1c2229; --bookmark-icon-bg:#2b333d; --text-color:#f0f3f7; --icon-color:#ffffff; --icon-filter:brightness(0) invert(1); color:var(--text-color); }
 body.theme-dark .search-bar { background:var(--search-bg); box-shadow:0 2px 8px -2px rgba(0,0,0,.6),0 0 0 1px #28313a inset; }
 body.theme-dark .search-engine-button { background-color: #1e232b; }
 body.theme-dark #time { color:#e6ebf1; }
@@ -657,8 +659,6 @@ body.theme-dark .bookmark-icon-bg { background:var(--bookmark-icon-bg); }
 body.theme-dark .search-engine-menu { background:rgba(22,27,34,0.92); border:1px solid rgba(255,255,255,0.04); }
 body.theme-dark .search-engine-option:hover { background:rgba(255,255,255,0.06); }
 body.theme-dark .search-engine-option .engine-name { color:var(--text-color); }
-body.theme-dark .search-engine-option .engine-icon svg path,
-body.theme-dark .search-engine-icon svg path { fill:var(--text-color); }
 body.theme-dark .modal { background:#1a1f25; color:#dfe6ee; }
 body.theme-dark .modal-header h3 { color:#fafbfd; }
 body.theme-dark .modal-field input { background:#12161b; border-color:#2d3742; color:#dfe6ee; }
@@ -671,7 +671,6 @@ body.theme-dark .btn.danger { background:#e74c3c; color:#fff; }
 body.theme-dark .btn.danger:hover { background:#c0392b; }
 body.theme-dark .color-swatch.selected { box-shadow:0 0 0 3px #1a1f25,0 0 0 5px var(--swatch-color); }
 body.theme-dark .theme-toggle { background:linear-gradient(145deg,#1e2530,#12161b); box-shadow:0 6px 18px -4px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.5); border: 1px solid rgba(255, 255, 255, 0.1); }
-body.theme-dark .theme-toggle .icon { color:#f0f3f7; }
 body.theme-dark .theme-toggle:hover { box-shadow: 0 12px 35px -5px rgba(0, 0, 0, 0.8), 0 6px 18px rgba(0, 0, 0, 0.6); }
 
 body.theme-preview-dark { 
@@ -680,6 +679,8 @@ body.theme-preview-dark {
     --bookmark-bg:#1c2229; 
     --bookmark-icon-bg:#2b333d; 
     --text-color:#f0f3f7;  
+    --icon-color:#ffffff;
+    --icon-filter:brightness(0) invert(1);
     color:var(--text-color); 
     transition: all 0.4s ease-in-out 0.2s;
 }
@@ -696,8 +697,6 @@ body.theme-preview-dark .bookmark-icon-bg { background:var(--bookmark-icon-bg); 
 body.theme-preview-dark .search-engine-menu { background:rgba(22,27,34,0.92); border:1px solid rgba(255,255,255,0.04); }
 body.theme-preview-dark .search-engine-option:hover { background:rgba(255,255,255,0.06); }
 body.theme-preview-dark .search-engine-option .engine-name { color:var(--text-color); }
-body.theme-preview-dark .search-engine-option .engine-icon svg path,
-body.theme-preview-dark .search-engine-icon svg path { fill:var(--text-color); }
 body.theme-preview-dark .modal { background:#1a1f25; color:#dfe6ee; }
 body.theme-preview-dark .modal-header h3 { color:#fafbfd; }
 body.theme-preview-dark .modal-field input { background:#12161b; border-color:#2d3742; color:#dfe6ee; }
@@ -710,7 +709,6 @@ body.theme-preview-dark .btn.danger { background:#e74c3c; color:#fff; }
 body.theme-preview-dark .btn.danger:hover { background:#c0392b; }
 body.theme-preview-dark .color-swatch.selected { box-shadow:0 0 0 3px #1a1f25,0 0 0 5px var(--swatch-color); }
 body.theme-preview-dark .theme-toggle { background:linear-gradient(145deg,#1e2530,#12161b); box-shadow:0 6px 18px -4px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.5); border: 1px solid rgba(255, 255, 255, 0.1); }
-body.theme-preview-dark .theme-toggle .icon { color:#f0f3f7; }
 
 body.theme-preview-light { 
     --bg-color: #d9d9d9;
@@ -734,7 +732,6 @@ body.theme-preview-light .theme-toggle {
     box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.3);
 }
-body.theme-preview-light .theme-toggle .icon { color:#4a5568; }
 
 body.responsive .frame { width:100%; height:auto; padding:40px 28px 120px; display:flex; flex-direction:column; align-items:center; gap:40px; }
 body.responsive .clock-container, body.responsive .search-container, body.responsive .add-bookmark-container { position:static; top:auto; left:auto; transform:none; }
