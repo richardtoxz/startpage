@@ -320,6 +320,8 @@ body {
 }
 
 .bookmark-content {
+    --bm-pad: 12px;
+    --bm-gap: 8px;
     position: relative;
     width: 100%;
     height: 35px;
@@ -338,22 +340,22 @@ body {
     width: 24px;
     height: 24px;
     top: 5px;
-    left: 12px;
+    left: var(--bm-pad);
     background-color: var(--bookmark-icon-bg);
     border-radius: 12px;
 }
 
 .bookmark-text {
     position: absolute;
-    width: calc(100% - 24px);
-    top: 5px;
-    left: 12px;
+    top: 0;
+    left: calc(var(--bm-pad) + 24px + var(--bm-gap));
+    right: 6px;
     font-family: var(--main-font);
     font-weight: normal;
     color: var(--text-color);
     font-size: 15px;
-    text-align: center;
-    line-height: 25px;
+    text-align: left;
+    line-height: 35px;
     letter-spacing: 0;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -365,7 +367,7 @@ body {
     width: 18px;
     height: 18px;
     top: 8px;
-    left: 15px;
+    left: calc(var(--bm-pad) + 3px);
     font-size: 14px;
     display: flex;
     align-items: center;
@@ -380,21 +382,16 @@ body {
 
 .bookmark-item:first-child .bookmark-plus {
     position: absolute;
-    width: 28px;
-    top: 4px;
-    left: 10px;
+    width: 24px;
+    top: 5px;
+    left: var(--bm-pad);
     font-family: var(--main-font);
     font-weight: normal;
     color: var(--text-color);
     font-size: 15px;
     text-align: center;
-    line-height: normal;
+    line-height: 24px;
     letter-spacing: 0;
-}
-
-.bookmark-item:first-child .bookmark-text {
-    width: calc(100% - 24px);
-    left: 12px;
 }
 
 .modal-overlay { position: fixed; inset:0; background: rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; z-index:2000; backdrop-filter: blur(4px); }
@@ -633,8 +630,14 @@ body.theme-preview-light .bookmark-icon img.mono-icon {
     }
     
     .bookmark-content {
+        --bm-pad: 6px;
+        --bm-gap: 6px;
         width: 100%;
         min-width: 100px;
+    }
+
+    .bookmark-text {
+        font-size: 13px;
     }
 }
 
