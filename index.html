@@ -235,9 +235,22 @@
         const PREFIX_SHORTCUTS = [
             { re: /^(g)\s+/i, handler: q => `https://www.google.com/search?q=${encodeURIComponent(q.replace(/^(g)\s+/i, ''))}` },
             { re: /^(yt)\s+/i, handler: q => `https://www.youtube.com/results?search_query=${encodeURIComponent(q.replace(/^(yt)\s+/i, ''))}` },
-            { re: /^(r)\s+([^\s]+)/i, handler: q => { const sub = q.match(/^(r)\s+([^\s]+)/i)[2]; return `https://www.reddit.com/r/${encodeURIComponent(sub)}`; } },
-            { re: /^(gh)\s+([^\s]+)/i, handler: q => { const repo = q.match(/^(gh)\s+([^\s]+)/i)[2]; return `https://github.com/${repo}`; } },
-            { re: /^(w)\s+/i, handler: q => `https://pt.wikipedia.org/wiki/${encodeURIComponent(q.replace(/^(w)\s+/i, '').trim().replace(/\s+/g, '_'))}` },
+            // "r brasil" abre a comunidade; com mais de uma palavra, pesquisa
+            {
+                re: /^r\s+\S/i, handler: q => {
+                    const term = q.replace(/^r\s+(\/?r\/)?/i, '');
+                    return /^\w+$/.test(term) ? `https://www.reddit.com/r/${term}` : `https://www.reddit.com/search/?q=${encodeURIComponent(term)}`;
+                }
+            },
+            // "gh usuario" ou "gh usuario/repo" abre a página; com mais de uma palavra, pesquisa
+            {
+                re: /^gh\s+\S/i, handler: q => {
+                    const term = q.replace(/^gh\s+/i, '');
+                    return /^[\w-]+(\/[\w.-]+)?$/.test(term) ? `https://github.com/${term}` : `https://github.com/search?type=repositories&q=${encodeURIComponent(term)}`;
+                }
+            },
+            // Abre o artigo se o título existir; senão, mostra os resultados
+            { re: /^w\s+\S/i, handler: q => `https://pt.wikipedia.org/w/index.php?search=${encodeURIComponent(q.replace(/^w\s+/i, ''))}` },
         ];
 
         const LOCAL_STORAGE_KEY = 'customBookmarksV1';
