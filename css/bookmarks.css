@@ -1,0 +1,113 @@
+/* Lista de favoritos */
+.bookmark-list {
+    --column: 150px;
+    --gap: 20px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--column), 1fr));
+    gap: var(--gap);
+    justify-items: center;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 20px;
+}
+
+.bookmark {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 100px;
+    max-width: 152px;
+    height: 35px;
+    padding: 0 6px 0 12px;
+    border-radius: 10px;
+    background-color: var(--bookmark-bg);
+    color: var(--text);
+    text-align: left;
+    text-decoration: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: background-color .2s ease;
+}
+
+.bookmark:hover {
+    background-color: var(--bookmark-hover);
+}
+
+.bookmark-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin-bottom: 1px;
+    border-radius: 50%;
+    background-color: var(--bookmark-icon-bg);
+    color: var(--icon);
+    font: bold 14px Helvetica, Arial, sans-serif;
+}
+
+.add-bookmark .bookmark-icon {
+    font: 15px/24px var(--main-font);
+}
+
+.bookmark-icon img {
+    width: 18px;
+    height: 18px;
+}
+
+/* Deixa qualquer ícone preto ou branco, conforme o tema */
+.bookmark-icon img,
+.search-engine img {
+    filter: var(--icon-filter);
+}
+
+.bookmark-name {
+    flex: 1;
+    overflow: hidden;
+    font-size: 15px;
+    line-height: 35px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 1280px) {
+    .bookmark-list {
+        --column: 140px;
+        --gap: 18px;
+        width: min(90vw, 1000px);
+    }
+}
+
+@media (max-width: 768px) {
+    .bookmark-list {
+        --column: 130px;
+        --gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .bookmark-list {
+        --column: 120px;
+        --gap: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .bookmark-list {
+        --column: 100px;
+        --gap: 10px;
+    }
+
+    .bookmark {
+        gap: 6px;
+        padding-left: 6px;
+    }
+
+    .bookmark-name {
+        font-size: 13px;
+    }
+}

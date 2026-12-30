@@ -1,0 +1,127 @@
+/* Cores dos dois temas e regras gerais. Para mudar uma cor, mude só aqui. */
+:root {
+    color-scheme: light;
+    --main-font: 'Playwrite US Modern', Helvetica, sans-serif;
+
+    /* Altura visível com as barras do navegador abertas, em cima ou embaixo */
+    --visible-height: 100vh;
+
+    --bg: #d9d9d9;
+    --text: #ffffff;
+    --icon: #000000;
+    --icon-filter: brightness(0);
+    --time: #333;
+    --date: #555;
+
+    --search-bg: #9a9797;
+    --search-shadow: none;
+    --engine-bg: #ccc;
+    --engine-bg-active: #bbb;
+    --menu-bg: rgba(255, 255, 255, .95);
+    --menu-border: rgba(255, 255, 255, .2);
+    --menu-hover: rgba(0, 0, 0, .05);
+    --menu-text: #333;
+
+    --bookmark-bg: #848282;
+    --bookmark-hover: #757373;
+    --bookmark-icon-bg: #9a9696;
+
+    --modal-bg: #f5f5f5;
+    --modal-text: #000;
+    --modal-title: #222;
+    --input-bg: #fff;
+    --input-border: #bbb;
+    --input-text: #222;
+    --input-focus: #666;
+    --input-ring: rgba(0, 0, 0, .1);
+    --swatch-ring: #fff;
+    --primary-bg: #4d4b4b;
+    --primary-hover: #3c3a3a;
+    --secondary-bg: #c9c9c9;
+    --secondary-hover: #b8b8b8;
+    --secondary-text: #222;
+
+    --toggle-bg: linear-gradient(145deg, #f0f0f0, #e1e1e1);
+    --toggle-border: rgba(255, 255, 255, .3);
+    --toggle-shadow: 0 8px 25px -5px rgba(0, 0, 0, .15), 0 4px 12px rgba(0, 0, 0, .1);
+    --toggle-shadow-hover: 0 12px 35px -5px rgba(0, 0, 0, .2), 0 6px 18px rgba(0, 0, 0, .15);
+}
+
+:root.theme-dark {
+    color-scheme: dark;
+
+    --bg: #0f1115;
+    --text: #f0f3f7;
+    --icon: #ffffff;
+    --icon-filter: brightness(0) invert(1);
+    --time: #e6ebf1;
+    --date: #9aa4b1;
+
+    --search-bg: #1e232b;
+    --search-shadow: 0 2px 8px -2px rgba(0, 0, 0, .6), 0 0 0 1px #28313a inset;
+    --engine-bg: #1e232b;
+    --engine-bg-active: #1e232b;
+    --menu-bg: rgba(22, 27, 34, .92);
+    --menu-border: rgba(255, 255, 255, .04);
+    --menu-hover: rgba(255, 255, 255, .06);
+    --menu-text: #f0f3f7;
+
+    --bookmark-bg: #1c2229;
+    --bookmark-hover: #25303a;
+    --bookmark-icon-bg: #2b333d;
+
+    --modal-bg: #1a1f25;
+    --modal-text: #dfe6ee;
+    --modal-title: #fafbfd;
+    --input-bg: #12161b;
+    --input-border: #2d3742;
+    --input-text: #dfe6ee;
+    --input-focus: #3c4b57;
+    --input-ring: rgba(88, 153, 219, .25);
+    --swatch-ring: #1a1f25;
+    --primary-bg: linear-gradient(135deg, #3a7bd5, #285aa8);
+    --primary-hover: linear-gradient(135deg, #4087ea, #2c63b9);
+    --secondary-bg: #2a333d;
+    --secondary-hover: #32404d;
+    --secondary-text: #dfe6ee;
+
+    --toggle-bg: linear-gradient(145deg, #1e2530, #12161b);
+    --toggle-border: rgba(255, 255, 255, .1);
+    --toggle-shadow: 0 6px 18px -4px rgba(0, 0, 0, .7), 0 2px 6px rgba(0, 0, 0, .5);
+    --toggle-shadow-hover: 0 12px 35px -5px rgba(0, 0, 0, .8), 0 6px 18px rgba(0, 0, 0, .6);
+}
+
+@supports (height: 100svh) {
+    :root {
+        --visible-height: 100svh;
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--main-font);
+    background-color: var(--bg);
+    transition: background-color .4s ease-in-out .2s;
+}
+
+button {
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}

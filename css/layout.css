@@ -1,0 +1,69 @@
+/* Posição dos blocos na página e relógio */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: var(--visible-height);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Os espaços encolhem junto com a altura visível. --unit vale 1px quando tudo cabe:
+   (altura - conteúdo fixo) / soma dos espaços verticais */
+.page {
+    --unit: clamp(.3px, calc((var(--visible-height) - 244px) / 606), 1px);
+    --gap-top: 110;
+    --gap-search: 98;
+    --gap-add: 110;
+    --gap-list: 35;
+    --gap-bottom: 253;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 1280px;
+    padding-top: calc(var(--unit) * var(--gap-top));
+    /* 90px: espaço do botão de tema */
+    padding-bottom: max(90px, calc(var(--unit) * var(--gap-bottom)));
+}
+
+.search { margin-top: calc(var(--unit) * var(--gap-search)); }
+.add-bookmark { margin-top: calc(var(--unit) * var(--gap-add)); }
+.bookmark-list { margin-top: calc(var(--unit) * var(--gap-list)); }
+
+.clock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 300px;
+    height: 130px;
+    text-align: center;
+}
+
+#time {
+    color: var(--time);
+    font: bold 2.5rem 'Courier New', monospace;
+    letter-spacing: 2px;
+}
+
+#date {
+    margin-top: 5px;
+    color: var(--date);
+}
+
+@media (max-width: 768px) {
+    body {
+        align-items: flex-start;
+    }
+
+    .page {
+        --unit: clamp(.3px, calc((var(--visible-height) - 338px) / 401), 1px);
+        --gap-top: 80;
+        --gap-search: 30;
+        --gap-add: 166;
+        --gap-list: 25;
+        --gap-bottom: 100;
+    }
+}

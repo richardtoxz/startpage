@@ -1,0 +1,150 @@
+/* Barra de pesquisa e menu de buscadores */
+.search {
+    --bar-padding: 20px;
+    --icon-gap: 10px;
+
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 636px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 var(--bar-padding);
+    border-radius: 20px;
+    background-color: var(--search-bg);
+    box-shadow: var(--search-shadow);
+}
+
+.search-icon {
+    display: flex;
+    flex-shrink: 0;
+    margin-right: var(--icon-gap);
+    color: var(--icon);
+    cursor: text;
+}
+
+#search-input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font: 16px var(--main-font);
+}
+
+#search-input::placeholder {
+    color: #ddd;
+    opacity: .8;
+}
+
+.search-engine {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.search-engine-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--engine-bg);
+}
+
+.search-engine-button.active {
+    background-color: var(--engine-bg-active);
+    transform: scale(1.05);
+}
+
+.search-engine-button img {
+    width: 34px;
+    height: 34px;
+}
+
+.search-engine-menu {
+    position: absolute;
+    bottom: 60px;
+    left: 0;
+    z-index: 1000;
+    width: 200px;
+    overflow: hidden;
+    border: 1px solid var(--menu-border);
+    border-radius: 12px;
+    background: var(--menu-bg);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(.95);
+    transition: all .3s cubic-bezier(.4, 0, .2, 1);
+}
+
+.search-engine-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.search-engine-option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    height: 57px;
+    padding: 0 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, .05);
+    color: var(--menu-text);
+    font-size: 14px;
+    font-weight: 500;
+    transition: all .2s ease;
+}
+
+.search-engine-option:last-child {
+    height: 56px;
+    border-bottom: none;
+}
+
+.search-engine-option:hover {
+    background: var(--menu-hover);
+    transform: translateX(4px);
+}
+
+.search-engine-option img {
+    width: 24px;
+    height: 24px;
+}
+
+/* Sem espaço acima da busca (celular, tablet em pé ou tela baixa) o menu abre para baixo */
+@media (max-width: 768px), (max-height: 640px) {
+    .search-engine-menu {
+        top: 54px;
+        bottom: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .search { width: min(350px, 90vw); }
+}
+
+@media (max-width: 480px) {
+    .search { width: min(320px, 90vw); }
+}
+
+@media (max-width: 360px) {
+    .search {
+        --bar-padding: 10px;
+        --icon-gap: 6px;
+    }
+}
