@@ -59,7 +59,7 @@ bookmarkForm.addEventListener('submit', event => {
     if (!bookmark.name) return;
     if (!bookmark.url) {
         const { url } = bookmarkForm.elements;
-        url.setCustomValidity('Digite o endereço do site, como claude.ai');
+        url.setCustomValidity('Endereço não encontrado');
         url.reportValidity();
         return;
     }
