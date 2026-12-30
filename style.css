@@ -56,9 +56,8 @@ body {
   .bookmark-content { height:38px; }
   .bookmarks-container { grid-template-columns: repeat(auto-fill,minmax(120px,1fr)); gap:14px; width:90vw; position:static; transform:none; margin:30px auto 0; }
   .add-bookmark-container { position:static; transform:none; margin:40px auto 20px; }
-  .search-container { position:static; width:90vw; margin:40px auto 0; flex-direction: column; gap: 10px; }
-  .search-bar { width: 100%; }
-  .search-engine-selector { width:auto; height:auto; }
+  .search-container { position:static; width:90vw; margin:40px auto 0; }
+  .search-bar { flex:1; min-width:0; }
   .clock-container { position:static; margin-top:30px; }
   .frame { width:100%; height:auto; min-height:unset; }
   .theme-toggle { bottom: 20px; right: 20px; width: 50px; height: 50px; }
@@ -98,6 +97,7 @@ body {
     position: absolute;
     top: 338px;
     left: 50%;
+    z-index: 10;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
@@ -146,6 +146,7 @@ body {
 .search-engine-selector {
     width: 44px;
     height: 44px;
+    flex-shrink: 0;
     position: relative;
 }
 
@@ -193,6 +194,14 @@ body {
     opacity: 1;
     visibility: visible;
     transform: translateY(0) scale(1);
+}
+
+/* No celular o menu abre para baixo: acima não há espaço e ele seria cortado */
+@media (max-width: 768px) {
+    .search-engine-menu {
+        top: 54px;
+        bottom: auto;
+    }
 }
 
 .search-engine-option {
