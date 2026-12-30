@@ -643,11 +643,6 @@ body {
     }
 }
 
-.responsive-free-layout .clock-container,
-.responsive-free-layout .search-container,
-.responsive-free-layout .add-bookmark-container,
-.responsive-free-layout .bookmarks-container { position:static !important; left:auto !important; top:auto !important; }
-
 body.theme-dark { --bg-color:#0f1115; --search-bg:#1e232b; --bookmark-bg:#1c2229; --bookmark-icon-bg:#2b333d; --text-color:#f0f3f7; --icon-color:#ffffff; --icon-filter:brightness(0) invert(1); color:var(--text-color); }
 body.theme-dark .search-bar { background:var(--search-bg); box-shadow:0 2px 8px -2px rgba(0,0,0,.6),0 0 0 1px #28313a inset; }
 body.theme-dark .search-engine-button { background-color: #1e232b; }
@@ -733,23 +728,10 @@ body.theme-preview-light .theme-toggle {
     border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-body.responsive .frame { width:100%; height:auto; padding:40px 28px 120px; display:flex; flex-direction:column; align-items:center; gap:40px; }
-body.responsive .clock-container, body.responsive .search-container, body.responsive .add-bookmark-container { position:static; top:auto; left:auto; transform:none; }
-body.responsive .clock-container { width:auto; height:auto; }
-body.responsive .search-container { width:100%; max-width:680px; justify-content: center; }
-body.responsive .search-bar { width:100%; max-width:600px; }
-body.responsive .bookmarks-container { position:static; width:100%; transform:none; display:grid; gap:18px; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); justify-items:center; }
-body.responsive .add-bookmark-container { order:3; }
-body.responsive #time { font-size: clamp(1.8rem,6vw,2.8rem); }
-body.responsive #date { font-size: .9rem; }
-
 @media (max-width:640px){
-  body.responsive .search-container { flex-direction: column; gap: 15px; }
-  body.responsive .frame { padding:34px 20px 110px; gap:30px; }
   .theme-toggle { bottom: 15px; right: 15px; }
 }
 @media (max-width:480px){
-  body.responsive .bookmarks-container { grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:14px; }
   .theme-toggle { width: 45px; height: 45px; }
   .theme-toggle .icon svg { width: 22px; height: 22px; }
 }
