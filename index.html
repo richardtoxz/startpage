@@ -74,8 +74,15 @@
 
                 <div class="search-bar">
                     <form id="search-form">
-                        <input type="text" id="search-input" placeholder="Oque você gostaria de pesquisar hoje?"
-                            autocomplete="off">
+                        <label class="search-icon" for="search-input" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round">
+                                <circle cx="11" cy="11" r="7" />
+                                <line x1="16.5" y1="16.5" x2="21" y2="21" />
+                            </svg>
+                        </label>
+                        <input type="text" id="search-input" placeholder="Pesquisar" aria-label="Pesquisar"
+                            autocomplete="off" enterkeyhint="search">
                     </form>
                 </div>
             </div>
@@ -752,6 +759,16 @@
             const searchInput = document.getElementById('search-input');
             let currentSearchEngine = 'duckduckgo';
 
+            const smallScreen = window.matchMedia('(max-width: 768px)');
+            let engineChosen = false;
+            function updatePlaceholder() {
+                searchInput.placeholder = engineChosen
+                    ? `Buscar (${SEARCH_ENGINES[currentSearchEngine].name})`
+                    : smallScreen.matches ? 'Pesquisar' : 'O que você gostaria de pesquisar hoje?';
+            }
+            smallScreen.addEventListener('change', updatePlaceholder);
+            updatePlaceholder();
+
             searchForm.addEventListener('submit', (e) => {
                 e.preventDefault();
                 const query = searchInput.value;
@@ -774,7 +791,8 @@
                     mainIcon.innerHTML = selectedIcon;
                     searchEngineMenu.classList.remove('active');
                     searchEngineToggle.classList.remove('active');
-                    searchInput.setAttribute('placeholder', `Buscar (${SEARCH_ENGINES[engine].name})`);
+                    engineChosen = true;
+                    updatePlaceholder();
                     searchInput.focus();
                 });
             });
