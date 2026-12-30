@@ -285,6 +285,30 @@
             setInterval(async () => { const t = await fetchSaoPauloTime(); if (t) baseTime = new Date(t.datetime); }, 5 * 60 * 1000);
         }
 
+        // Um link real é aceito em mais navegadores (e apps com navegador embutido) que window.open
+        function openUrl(url) {
+            const a = document.createElement('a');
+            a.href = url;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
+        // Cópia síncrona: no Safari, esperar a cópia terminar faz a nova aba ser bloqueada
+        function copyText(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+            document.body.appendChild(ta);
+            ta.select();
+            let ok = false;
+            try { ok = document.execCommand('copy'); } catch { }
+            ta.remove();
+            if (!ok) navigator.clipboard?.writeText(text).catch(e => console.warn('Clipboard falhou', e));
+        }
+
         function resolveShortcut(query) {
             for (const p of PREFIX_SHORTCUTS) {
                 if (p.re.test(query)) {
@@ -294,22 +318,22 @@
             return null;
         }
 
-        async function performSearch(engineKey, rawQuery) {
+        function performSearch(engineKey, rawQuery) {
             const query = rawQuery.trim();
             if (!query) return;
 
             const shortcutUrl = resolveShortcut(query);
-            if (shortcutUrl) { window.open(shortcutUrl, '_blank'); return; }
+            if (shortcutUrl) { openUrl(shortcutUrl); return; }
 
             const encoded = encodeURIComponent(query);
             const engine = SEARCH_ENGINES[engineKey] || SEARCH_ENGINES.duckduckgo;
 
             if (engine.mode === 'direct') {
                 const url = engine.buildUrl(encoded);
-                window.open(url, '_blank');
+                openUrl(url);
             } else if (engine.mode === 'clipboard') {
-                try { await navigator.clipboard.writeText(query); } catch (e) { console.warn('Clipboard falhou', e); }
-                window.open(engine.baseUrl, '_blank');
+                copyText(query);
+                openUrl(engine.baseUrl);
                 alert(engine.message + '\n\nPrompt copiado:\n' + query);
             }
         }
@@ -336,7 +360,7 @@
             if (bm.color) content.style.backgroundColor = bm.color;
             div.querySelector('.bookmark-text').textContent = bm.name;
             div.style.cursor = 'pointer';
-            div.addEventListener('click', e => { if (e.button === 0) window.open(bm.url, '_blank'); });
+            div.addEventListener('click', e => { if (e.button === 0) openUrl(bm.url); });
             const iconContainer = div.querySelector('.bookmark-icon');
             if (isCustom) {
                 const monoIcon = getMonochromeIcon(bm.url);
@@ -817,7 +841,7 @@
                 }
 
                 item.style.cursor = 'pointer';
-                item.addEventListener('click', () => window.open(bm.url, '_blank'));
+                item.addEventListener('click', () => openUrl(bm.url));
                 markDefaultBookmarkRemovable(item, bm);
             });
 
