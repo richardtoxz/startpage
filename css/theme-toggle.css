@@ -1,0 +1,67 @@
+/* Botão de tema: sol no claro, lua no escuro */
+.theme-toggle {
+    --edge: 30px;
+    --size: 50px;
+    --icon-size: 28px;
+
+    position: fixed;
+    right: calc(var(--edge) + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--edge) + env(safe-area-inset-bottom, 0px));
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    border: 1px solid var(--toggle-border);
+    border-radius: 50%;
+    background: var(--toggle-bg);
+    box-shadow: var(--toggle-shadow);
+    color: var(--icon);
+    transition: all .3s cubic-bezier(.4, 0, .2, 1);
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: var(--toggle-shadow-hover);
+}
+
+.theme-toggle:active {
+    transform: scale(.98);
+}
+
+.theme-toggle svg {
+    grid-area: 1 / 1;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    transition: all .6s ease-in-out;
+}
+
+/* O desenho da lua não é centralizado; isto compensa */
+.moon {
+    position: relative;
+    top: 3px;
+    right: 2.5px;
+}
+
+.moon,
+.theme-dark .sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(.8);
+}
+
+.theme-dark .sun {
+    transform: rotate(-90deg) scale(.8);
+}
+
+.theme-dark .moon {
+    opacity: 1;
+    transform: none;
+}
+
+@media (max-width: 480px) {
+    .theme-toggle {
+        --edge: 15px;
+        --size: 45px;
+        --icon-size: 22px;
+    }
+}
