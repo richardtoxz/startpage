@@ -330,6 +330,21 @@
             if (!ok) navigator.clipboard?.writeText(text).catch(e => console.warn('Clipboard falhou', e));
         }
 
+        // Clique direito no computador, toque longo no celular (o Safari do iPhone não emite contextmenu)
+        function onEditGesture(el, edit) {
+            let timer, held = false;
+            const cancel = () => clearTimeout(timer);
+            el.addEventListener('contextmenu', e => { e.preventDefault(); cancel(); edit(); });
+            el.addEventListener('touchstart', () => {
+                held = false;
+                timer = setTimeout(() => { held = true; edit(); }, 550);
+            }, { passive: true });
+            ['touchmove', 'touchend', 'touchcancel'].forEach(t => el.addEventListener(t, cancel, { passive: true }));
+            el.addEventListener('click', e => {
+                if (held) { held = false; e.preventDefault(); e.stopImmediatePropagation(); }
+            }, true);
+        }
+
         function resolveShortcut(query) {
             for (const p of PREFIX_SHORTCUTS) {
                 if (p.re.test(query)) {
@@ -381,16 +396,12 @@
             if (bm.color) content.style.backgroundColor = bm.color;
             div.querySelector('.bookmark-text').textContent = bm.name;
             div.style.cursor = 'pointer';
-            div.addEventListener('click', e => { if (e.button === 0) openUrl(bm.url); });
             if (isCustom) {
                 renderIcon(div.querySelector('.bookmark-icon'), bm.url, bm.name);
-                div.title = 'Clique para abrir. Botão direito para editar/excluir.';
-                div.addEventListener('contextmenu', e => {
-                    e.preventDefault();
-                    const editModal = buildEditBookmarkModal();
-                    editModal.openWithBookmark(bm, div);
-                });
+                div.title = 'Clique para abrir. Botão direito (ou toque longo) para editar/excluir.';
+                onEditGesture(div, () => buildEditBookmarkModal().openWithBookmark(bm, div));
             }
+            div.addEventListener('click', e => { if (e.button === 0) openUrl(bm.url); });
             return div;
         }
 
@@ -854,8 +865,8 @@
                 }
 
                 item.style.cursor = 'pointer';
-                item.addEventListener('click', () => openUrl(bm.url));
                 markDefaultBookmarkRemovable(item, bm);
+                item.addEventListener('click', () => openUrl(bm.url));
             });
 
             renderCustomBookmarks(document.querySelector('.bookmarks-container'));
@@ -874,9 +885,8 @@
         function loadRemovedDefaults() { try { return JSON.parse(localStorage.getItem(REMOVED_DEFAULT_KEY) || '[]'); } catch { return []; } }
         function saveRemovedDefaults(list) { try { localStorage.setItem(REMOVED_DEFAULT_KEY, JSON.stringify(list)); } catch { } }
         function markDefaultBookmarkRemovable(itemElem, bm) {
-            itemElem.title = 'Clique para abrir. Clique direito para editar/remover.';
-            itemElem.addEventListener('contextmenu', e => {
-                e.preventDefault();
+            itemElem.title = 'Clique para abrir. Botão direito (ou toque longo) para editar/excluir.';
+            onEditGesture(itemElem, () => {
                 const editModal = buildEditBookmarkModal();
                 
                 const editableBm = {
