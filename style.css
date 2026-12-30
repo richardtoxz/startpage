@@ -440,9 +440,13 @@ body {
     filter: var(--icon-filter);
 }
 
-/* Favicons coloridos de outros sites: tons de cinza, pois a silhueta viraria um borrão */
-.bookmark-icon img.bm-favicon:not(.mono-icon) {
-    filter: grayscale(1);
+/* Inicial do nome, para sites sem logo monocromático */
+.bookmark-letter {
+    color: var(--icon-color);
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 18px;
 }
 
 .theme-toggle {

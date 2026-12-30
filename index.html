@@ -382,17 +382,8 @@
             div.querySelector('.bookmark-text').textContent = bm.name;
             div.style.cursor = 'pointer';
             div.addEventListener('click', e => { if (e.button === 0) openUrl(bm.url); });
-            const iconContainer = div.querySelector('.bookmark-icon');
             if (isCustom) {
-                const monoIcon = getMonochromeIcon(bm.url);
-                if (monoIcon) {
-                    iconContainer.innerHTML = `<img src="${monoIcon}" alt="" class="bm-favicon mono-icon" />`;
-                } else {
-                    const fav = getFaviconUrl(bm.url);
-                    if (fav) iconContainer.innerHTML = `<img src="${fav}" alt="" class="bm-favicon" />`;
-                }
-            }
-            if (isCustom) {
+                renderIcon(div.querySelector('.bookmark-icon'), bm.url, bm.name);
                 div.title = 'Clique para abrir. Botão direito para editar/excluir.';
                 div.addEventListener('contextmenu', e => {
                     e.preventDefault();
@@ -445,37 +436,52 @@
             'amazon.com': 'amazon',
             'google.com': 'google',
             'microsoft.com': 'microsoft',
-            'apple.com': 'apple'
+            'apple.com': 'apple',
+            'mail.google.com': 'gmail',
+            'drive.google.com': 'googledrive',
+            'docs.google.com': 'googledocs',
+            'sheets.google.com': 'googlesheets',
+            'calendar.google.com': 'googlecalendar',
+            'photos.google.com': 'googlephotos',
+            'meet.google.com': 'googlemeet',
+            'maps.google.com': 'googlemaps',
+            'translate.google.com': 'googletranslate',
+            'outlook.live.com': 'microsoftoutlook',
+            'primevideo.com': 'primevideo',
+            'steampowered.com': 'steam',
+            'steamcommunity.com': 'steam',
+            'youtu.be': 'youtube',
+            't.me': 'telegram'
         };
 
-        function getFaviconUrl(rawUrl) {
-            try { 
-                const u = new URL(rawUrl);
-                const domain = u.hostname.replace('www.', '');
-                
-                if (SIMPLE_ICONS_MAP[domain]) {
-                    return `https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/${SIMPLE_ICONS_MAP[domain]}.svg`;
-                }
-                
-                return `https://www.google.com/s2/favicons?domain=${u.hostname}&sz=64`; 
-            } catch { 
-                return null; 
-            }
+        // Nome do ícone monocromático (Simple Icons) mais provável para o site
+        function getIconSlug(rawUrl) {
+            let host;
+            try { host = new URL(rawUrl).hostname.replace(/^www\./, ''); } catch { return null; }
+            const parts = host.split('.');
+            if (parts.length < 2 || /^[\d.]+$/.test(host)) return null;
+            const suffix = parts.length > 2 && parts[parts.length - 1].length === 2
+                && /^(com|net|org|gov|edu|co|ac)$/.test(parts[parts.length - 2]) ? 2 : 1;
+            const site = parts.slice(-1 - suffix);
+            if (SIMPLE_ICONS_MAP[host]) return SIMPLE_ICONS_MAP[host];
+            if (SIMPLE_ICONS_MAP[site.join('.')]) return SIMPLE_ICONS_MAP[site.join('.')];
+            const guess = site[0].replace(/[^a-z0-9]/g, '');
+            return guess.length > 2 ? guess : null;
         }
 
-        function getMonochromeIcon(rawUrl) {
-            try {
-                const u = new URL(rawUrl);
-                const domain = u.hostname.replace('www.', '');
-                
-                if (SIMPLE_ICONS_MAP[domain]) {
-                    return `https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/${SIMPLE_ICONS_MAP[domain]}.svg`;
-                }
-                
-                return null;
-            } catch {
-                return null;
-            }
+        // Logo monocromático do site; se não existir, a inicial do nome na mesma cor
+        function renderIcon(container, url, name) {
+            const letter = document.createElement('span');
+            letter.className = 'bookmark-letter';
+            letter.textContent = (Array.from((name || '').trim())[0] || '•').toLocaleUpperCase('pt-BR');
+            container.replaceChildren(letter);
+            const slug = getIconSlug(url);
+            if (!slug) return;
+            const img = new Image();
+            img.className = 'bm-favicon mono-icon';
+            img.alt = '';
+            img.onload = () => { if (letter.parentNode === container) container.replaceChildren(img); };
+            img.src = `https://cdn.jsdelivr.net/npm/simple-icons@9/icons/${slug}.svg`;
         }
 
         function buildEditBookmarkModal() {
@@ -538,17 +544,7 @@
                 const icon = document.getElementById('edit-bm-preview-icon');
                 preview.style.backgroundColor = color || '';
                 txt.textContent = name;
-                icon.innerHTML = '';
-                if (url) {
-                    const fullUrl = url.startsWith('http') ? url : 'https://' + url;
-                    const monoIcon = getMonochromeIcon(fullUrl);
-                    if (monoIcon) {
-                        icon.innerHTML = `<img src="${monoIcon}" class="bm-favicon mono-icon" alt="" />`;
-                    } else {
-                        const fav = getFaviconUrl(fullUrl);
-                        if (fav) icon.innerHTML = `<img src="${fav}" class="bm-favicon" alt="" />`;
-                    }
-                }
+                renderIcon(icon, /^https?:\/\//i.test(url) ? url : 'https://' + url, name);
             }
             overlay.addEventListener('input', e => { if (e.target.matches('#edit-bm-name,#edit-bm-url')) updateEditPreview(); });
 
@@ -713,17 +709,7 @@
                 const icon = document.getElementById('bm-preview-icon');
                 preview.style.backgroundColor = color || '';
                 txt.textContent = name;
-                icon.innerHTML = '';
-                if (url) {
-                    const fullUrl = url.startsWith('http') ? url : 'https://' + url;
-                    const monoIcon = getMonochromeIcon(fullUrl);
-                    if (monoIcon) {
-                        icon.innerHTML = `<img src="${monoIcon}" class="bm-favicon mono-icon" alt="" />`;
-                    } else {
-                        const fav = getFaviconUrl(fullUrl);
-                        if (fav) icon.innerHTML = `<img src="${fav}" class="bm-favicon" alt="" />`;
-                    }
-                }
+                renderIcon(icon, /^https?:\/\//i.test(url) ? url : 'https://' + url, name);
             }
             overlay.addEventListener('input', e => { if (e.target.matches('#bm-name,#bm-url')) updatePreview(); });
 
