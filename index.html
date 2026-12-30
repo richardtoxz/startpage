@@ -860,26 +860,6 @@
         });
         window.addEventListener('load', fixOverlayParent);
 
-        const ENGINE_ICON_MAP = {
-            duckduckgo: 'https://duckduckgo.com',
-            perplexity: 'https://www.perplexity.ai',
-            chatgpt: 'https://chatgpt.com',
-            claude: 'https://claude.ai'
-        };
-        function applyEngineFavicons(current) {
-            document.querySelectorAll('.search-engine-option').forEach(opt => {
-                const key = opt.getAttribute('data-engine');
-                const url = ENGINE_ICON_MAP[key];
-                if (!url) return;
-                const iconDiv = opt.querySelector('.engine-icon');
-                if (iconDiv) { iconDiv.innerHTML = `<img src="${getFaviconUrl(url)}" alt="${key}" />`; }
-            });
-            if (current) {
-                const toggleIcon = document.querySelector('#search-engine-toggle .search-engine-icon');
-                if (toggleIcon) { toggleIcon.innerHTML = `<img src="${getFaviconUrl(ENGINE_ICON_MAP[current])}" alt="${current}" />`; }
-            }
-        }
-
         const REMOVED_DEFAULT_KEY = 'removedDefaultBookmarksV1';
         function loadRemovedDefaults() { try { return JSON.parse(localStorage.getItem(REMOVED_DEFAULT_KEY) || '[]'); } catch { return []; } }
         function saveRemovedDefaults(list) { try { localStorage.setItem(REMOVED_DEFAULT_KEY, JSON.stringify(list)); } catch { } }
