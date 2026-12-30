@@ -9,7 +9,18 @@
     --icon-color: #000000;
     --icon-filter: brightness(0);
     --main-font: 'Playwrite US Modern', Helvetica, sans-serif;
+    /* Altura visível com as barras do navegador abertas, em cima ou embaixo */
+    --vh: 100vh;
     --transition-fast: .35s cubic-bezier(.4,0,.2,1);
+}
+
+@supports (height: 100svh) {
+    :root { --vh: 100svh; }
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 * {
@@ -25,11 +36,10 @@ body {
     justify-content: center;
     align-items: center;
     width: 100%;
-    height: 720px;
+    min-height: var(--vh);
     position: relative;
     color-scheme: light;
     transition: all 0.4s ease-in-out 0.2s;
-    min-height: 100vh;
 }
 
 .main-container {
@@ -42,37 +52,35 @@ body {
     transition: all 0.4s ease-in-out 0.2s;
 }
 
+/* Os espaços encolhem junto com a altura visível. --u vale 1px quando tudo cabe:
+   (altura - conteúdo fixo) / soma dos espaços verticais */
 .frame {
+    --u: clamp(.3px, calc((var(--vh) - 244px) / 606), 1px);
+    --gap-top: 110;
+    --gap-search: 98;
+    --gap-add: 110;
+    --gap-bookmarks: 35;
+    --gap-bottom: 253;
     background-color: var(--bg-color);
-    width: 1280px;
-    height: 850px;
-    position: relative;
+    width: 100%;
+    max-width: 1280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: calc(var(--u) * var(--gap-top)) 0 max(90px, calc(var(--u) * var(--gap-bottom))); /* 90px: espaço do botão de tema */
     transition: all 0.4s ease-in-out 0.2s;
 }
 
-@media (max-width: 900px) {
-  #time { font-size: 2rem; }
-  #date { font-size: .85rem; }
-}
-@media (max-width: 600px) {
-  #time { font-size: 1.7rem; }
-  .bookmark-content { height:38px; }
-  .bookmarks-container { grid-template-columns: repeat(auto-fill,minmax(120px,1fr)); gap:14px; width:90vw; position:static; transform:none; margin:30px auto 0; }
-  .add-bookmark-container { position:static; transform:none; margin:40px auto 20px; }
-  .search-container { position:static; width:90vw; margin:40px auto 0; }
-  .search-bar { flex:1; min-width:0; }
-  .clock-container { position:static; margin-top:30px; }
-  .frame { width:100%; height:auto; min-height:unset; }
-  .theme-toggle { bottom: 20px; right: 20px; width: 50px; height: 50px; }
-  .theme-toggle .icon svg { width: 24px; height: 24px; }
+@supports (padding: env(safe-area-inset-top)) {
+    body {
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
 }
 
 .clock-container {
-    position: absolute;
     width: 242px;
     height: 130px;
-    top: 110px;
-    left: 519px;
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -97,11 +105,9 @@ body {
 }
 
 .search-container {
-    position: absolute;
-    top: 338px;
-    left: 50%;
+    position: relative;
     z-index: 10;
-    transform: translateX(-50%);
+    margin-top: calc(var(--u) * var(--gap-search));
     display: flex;
     align-items: center;
     gap: 8px;
@@ -208,8 +214,8 @@ body {
     transform: translateY(0) scale(1);
 }
 
-/* No celular o menu abre para baixo: acima não há espaço e ele seria cortado */
-@media (max-width: 768px) {
+/* Sem espaço acima da busca (celular, tablet em pé ou tela baixa) o menu abre para baixo */
+@media (max-width: 768px), (max-height: 640px) {
     .search-engine-menu {
         top: 54px;
         bottom: auto;
@@ -281,10 +287,7 @@ body {
 }
 
 .bookmarks-container {
-    position: absolute;
-    top: 562px;
-    left: 50%;
-    transform: translateX(-50%);
+    margin-top: calc(var(--u) * var(--gap-bookmarks));
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 20px;
@@ -295,10 +298,7 @@ body {
 }
 
 .add-bookmark-container {
-    position: absolute;
-    top: 492px;
-    left: 50%;
-    transform: translateX(-50%);
+    margin-top: calc(var(--u) * var(--gap-add));
     display: flex;
     justify-content: center;
     width: 100%;
@@ -455,8 +455,11 @@ body {
 
 .theme-toggle {
     position: fixed;
-    bottom: 30px;
-    right: 30px;
+    --edge: 30px;
+    bottom: var(--edge);
+    right: var(--edge);
+    bottom: calc(var(--edge) + env(safe-area-inset-bottom, 0px));
+    right: calc(var(--edge) + env(safe-area-inset-right, 0px));
     width: 50px;
     height: 50px;
     background: linear-gradient(145deg, #f0f0f0, #e1e1e1);
@@ -541,62 +544,48 @@ body {
 #injection-helper a:hover { text-decoration:none; }
 
 @media (max-width: 1280px) {
-    .frame {
-        width: 100vw;
-        height: 100vh;
-    }
-    
-    .clock-container {
-        left: calc(50% - 121px);
-    }
-    
-    .search-container {
-        left: 50%;
-    }
-    
     .bookmarks-container {
         grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
         gap: 18px;
         width: min(90vw, 1000px);
     }
-    
+
     .add-bookmark-container {
         width: min(90vw, 1000px);
     }
 }
 
 @media (max-width: 768px) {
-    .frame {
-        padding: 20px;
+    body {
+        align-items: flex-start;
     }
-    
+
+    .frame {
+        --u: clamp(.3px, calc((var(--vh) - 338px) / 401), 1px);
+        --gap-top: 80;
+        --gap-search: 30;
+        --gap-add: 166;
+        --gap-bookmarks: 25;
+        --gap-bottom: 100;
+    }
+
     .bookmarks-container {
         grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
         gap: 15px;
         width: 90vw;
-        top: 520px;
     }
-    
+
     .add-bookmark-container {
-        top: 450px;
         width: 90vw;
     }
-    
-    .clock-container {
-        top: 50px;
-        left: 50%;
-        transform: translateX(-50%);
-    }
-    
+
     .search-container {
-        top: 200px;
         width: min(350px, 90vw);
-        left: 50%;
-        transform: translateX(-50%);
     }
-    
+
     .search-bar {
-        width: min(300px, 80vw);
+        flex: 1;
+        min-width: 0;
     }
 }
 
@@ -604,19 +593,10 @@ body {
     .bookmarks-container {
         grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
         gap: 12px;
-        top: 480px;
     }
-    
-    .add-bookmark-container {
-        top: 410px;
-    }
-    
+
     .search-container {
         width: min(320px, 90vw);
-    }
-    
-    .search-bar {
-        width: min(280px, 85vw);
     }
 }
 
@@ -736,10 +716,7 @@ body.theme-preview-light .theme-toggle {
     border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-@media (max-width:640px){
-  .theme-toggle { bottom: 15px; right: 15px; }
-}
-@media (max-width:480px){
-  .theme-toggle { width: 45px; height: 45px; }
-  .theme-toggle .icon svg { width: 22px; height: 22px; }
+@media (max-width: 480px) {
+    .theme-toggle { --edge: 15px; width: 45px; height: 45px; }
+    .theme-toggle .icon svg { width: 22px; height: 22px; }
 }
