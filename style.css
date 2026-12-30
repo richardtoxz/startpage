@@ -122,8 +122,17 @@ body {
     align-items: center;
 }
 
+.search-icon {
+    display: flex;
+    flex-shrink: 0;
+    margin-right: 10px;
+    color: #dddddd;
+    cursor: text;
+}
+
 #search-input {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     height: 100%;
     background: transparent;
     border: none;
@@ -605,6 +614,14 @@ body.theme-preview-light .bookmark-icon img.mono-icon {
 }
 
 @media (max-width: 360px) {
+    .search-bar {
+        padding: 0 10px;
+    }
+
+    .search-icon {
+        margin-right: 6px;
+    }
+
     .bookmarks-container {
         grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
         gap: 10px;
