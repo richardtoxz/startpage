@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#d9d9d9">
     <title>ToXz</title>
     <link rel="stylesheet" href="style.css?v=4">
 </head>
@@ -215,6 +216,8 @@
         function applyTheme(theme) {
             document.body.classList.toggle('theme-dark', theme === 'dark');
             document.getElementById('theme-toggle')?.classList.toggle('active', theme === 'dark');
+            // Cor da barra de endereço nos navegadores que permitem (Safari, Chrome Android...)
+            document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0f1115' : '#d9d9d9';
         }
         function getSavedTheme() { try { return localStorage.getItem(THEME_KEY); } catch { return null; } }
         function saveTheme(t) { try { localStorage.setItem(THEME_KEY, t); } catch { } }
