@@ -270,12 +270,20 @@
             document.getElementById('date').textContent = dateText.charAt(0).toUpperCase() + dateText.slice(1);
         }
 
-        async function initializeClock() {
-            let currentTimeData = await fetchSaoPauloTime();
-            let baseTime = currentTimeData ? new Date(currentTimeData.datetime) : new Date();
-            updateDateTime(baseTime);
-            setInterval(() => { baseTime.setSeconds(baseTime.getSeconds() + 1); updateDateTime(baseTime); }, 1000);
-            setInterval(async () => { const t = await fetchSaoPauloTime(); if (t) baseTime = new Date(t.datetime); }, 5 * 60 * 1000);
+        function initializeClock() {
+            // Guarda só a diferença para o relógio do aparelho: a hora continua certa
+            // mesmo quando o navegador pausa a aba em segundo plano.
+            let offset = 0;
+            const tick = () => updateDateTime(new Date(Date.now() + offset));
+            const sync = async () => {
+                const t = await fetchSaoPauloTime();
+                if (t) { offset = new Date(t.datetime).getTime() - Date.now(); tick(); }
+            };
+            tick();
+            sync();
+            setInterval(tick, 1000);
+            setInterval(sync, 5 * 60 * 1000);
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
         }
 
         function resolveShortcut(query) {
