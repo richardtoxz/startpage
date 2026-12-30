@@ -1,7 +1,13 @@
 // Funções que contornam diferenças entre navegadores
 
-function withProtocol(url) {
-    return /^https?:\/\//i.test(url) ? url : `https://${url}`;
+// "Claude.ai" → "https://claude.ai/"; null quando não é um endereço de site
+function completeUrl(address) {
+    const url = /^https?:\/\//i.test(address) ? address : `https://${address.replace(/^\/+/, '')}`;
+    try {
+        const { hostname, href } = new URL(url);
+        // O Chrome aceita espaço no domínio e o transforma em %20
+        return /^(localhost|[^%]+\.[^%]+)$/.test(hostname) ? href : null;
+    } catch { return null; }
 }
 
 // Um link real é aceito em mais navegadores (e apps com navegador embutido) que window.open

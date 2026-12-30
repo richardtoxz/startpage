@@ -48,6 +48,8 @@ function createBookmarkIcon({ name, url, icon }) {
     const showImage = () => container.replaceChildren(image);
     if (icon) showImage();
     else image.onload = showImage;
-    image.src = icon ?? `https://cdn.jsdelivr.net/npm/simple-icons@9/icons/${iconName}.svg`;
+    // Os buscadores já têm ícone no projeto, e nem todos existem na coleção
+    const folder = Object.hasOwn(SEARCH_ENGINES, iconName) ? 'assets/icons/' : 'https://cdn.jsdelivr.net/npm/simple-icons@9/icons/';
+    image.src = icon ?? `${folder}${iconName}.svg`;
     return container;
 }

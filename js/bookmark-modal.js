@@ -17,7 +17,7 @@ function createColorSwatch(color) {
 
 function readBookmarkForm() {
     const { name, url, color } = bookmarkForm.elements;
-    return { name: name.value.trim(), url: withProtocol(url.value.trim()), color: color.value };
+    return { name: name.value.trim(), url: completeUrl(url.value.trim()), color: color.value };
 }
 
 function updatePreview() {
@@ -34,6 +34,7 @@ function openBookmarkModal(bookmark = null) {
     deleteButton.textContent = 'Excluir';
     name.value = bookmark?.name ?? '';
     url.value = bookmark?.url ?? '';
+    url.setCustomValidity('');
     color.value = BOOKMARK_COLORS.includes(bookmark?.color) ? bookmark.color : BOOKMARK_COLORS[0];
 
     updatePreview();
@@ -48,11 +49,20 @@ function closeBookmarkModal() {
     document.body.style.overflow = '';
 }
 
-bookmarkForm.addEventListener('input', updatePreview);
+bookmarkForm.addEventListener('input', () => {
+    bookmarkForm.elements.url.setCustomValidity('');
+    updatePreview();
+});
 bookmarkForm.addEventListener('submit', event => {
     event.preventDefault();
     const bookmark = readBookmarkForm();
     if (!bookmark.name) return;
+    if (!bookmark.url) {
+        const { url } = bookmarkForm.elements;
+        url.setCustomValidity('Digite o endereço do site, como claude.ai');
+        url.reportValidity();
+        return;
+    }
     replaceBookmark(editedBookmark, bookmark);
     closeBookmarkModal();
 });
