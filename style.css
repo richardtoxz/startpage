@@ -636,6 +636,9 @@ body.theme-dark .bookmark-content:hover { background:#25303a; }
 body.theme-dark .bookmark-icon-bg { background:var(--bookmark-icon-bg); }
 body.theme-dark .search-engine-menu { background:rgba(22,27,34,0.92); border:1px solid rgba(255,255,255,0.04); }
 body.theme-dark .search-engine-option:hover { background:rgba(255,255,255,0.06); }
+body.theme-dark .search-engine-option .engine-name { color:var(--text-color); }
+body.theme-dark .search-engine-option .engine-icon svg path,
+body.theme-dark .search-engine-icon svg path { fill:var(--text-color); }
 body.theme-dark .modal { background:#1a1f25; color:#dfe6ee; }
 body.theme-dark .modal-header h3 { color:#fafbfd; }
 body.theme-dark .modal-field input { background:#12161b; border-color:#2d3742; color:#dfe6ee; }
@@ -672,6 +675,9 @@ body.theme-preview-dark .bookmark-content:hover { background:#25303a; }
 body.theme-preview-dark .bookmark-icon-bg { background:var(--bookmark-icon-bg); }
 body.theme-preview-dark .search-engine-menu { background:rgba(22,27,34,0.92); border:1px solid rgba(255,255,255,0.04); }
 body.theme-preview-dark .search-engine-option:hover { background:rgba(255,255,255,0.06); }
+body.theme-preview-dark .search-engine-option .engine-name { color:var(--text-color); }
+body.theme-preview-dark .search-engine-option .engine-icon svg path,
+body.theme-preview-dark .search-engine-icon svg path { fill:var(--text-color); }
 body.theme-preview-dark .modal { background:#1a1f25; color:#dfe6ee; }
 body.theme-preview-dark .modal-header h3 { color:#fafbfd; }
 body.theme-preview-dark .modal-field input { background:#12161b; border-color:#2d3742; color:#dfe6ee; }
