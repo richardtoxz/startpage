@@ -227,19 +227,15 @@
         const BRAZIL_TIMEZONE = 'America/Sao_Paulo';
 
         const SEARCH_ENGINES = {
-            duckduckgo: { name: 'DuckDuckGo', mode: 'direct', buildUrl: q => `https://duckduckgo.com/?q=${q}` },
-            perplexity: { name: 'Perplexity', mode: 'direct', buildUrl: q => `https://www.perplexity.ai/search?q=${q}` },
+            duckduckgo: { name: 'DuckDuckGo', buildUrl: q => `https://duckduckgo.com/?q=${q}` },
+            perplexity: { name: 'Perplexity', buildUrl: q => `https://www.perplexity.ai/search?q=${q}` },
             chatgpt: {
                 name: 'ChatGPT',
-                mode: 'direct',
                 buildUrl: q => `https://chatgpt.com/?q=${q}`
             },
-            claude: {
-                name: 'Claude',
-                mode: 'clipboard',
-                baseUrl: 'https://claude.ai/',
-                message: 'Claude não aceita query direta por URL. O prompt foi copiado. Cole (Ctrl+V) em uma nova conversa.'
-            }
+            // O Claude abre com o texto já escrito, sem enviar. A cópia é uma reserva:
+            // sem login, a página de entrada pode descartar o texto.
+            claude: { name: 'Claude', copyQuery: true, buildUrl: q => `https://claude.ai/new?q=${q}` }
         };
 
         const PREFIX_SHORTCUTS = [
@@ -346,14 +342,8 @@
             const encoded = encodeURIComponent(query);
             const engine = SEARCH_ENGINES[engineKey] || SEARCH_ENGINES.duckduckgo;
 
-            if (engine.mode === 'direct') {
-                const url = engine.buildUrl(encoded);
-                openUrl(url);
-            } else if (engine.mode === 'clipboard') {
-                copyText(query);
-                openUrl(engine.baseUrl);
-                alert(engine.message + '\n\nPrompt copiado:\n' + query);
-            }
+            if (engine.copyQuery) copyText(query);
+            openUrl(engine.buildUrl(encoded));
         }
 
         const defaultBookmarks = [
