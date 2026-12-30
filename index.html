@@ -523,9 +523,13 @@
             overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
             document.addEventListener('keydown', e => { if (!overlay.classList.contains('hidden') && e.key === 'Escape') close(); });
 
-            overlay.querySelector('#edit-bm-delete').addEventListener('click', () => {
+            const deleteBtn = overlay.querySelector('#edit-bm-delete');
+            deleteBtn.addEventListener('click', () => {
                 if (!currentBookmark) return;
-                if (confirm(`Tem certeza que deseja excluir o bookmark "${currentBookmark.name}"?`)) {
+                // Confirmação no próprio botão: confirm() é ignorado em alguns navegadores embutidos
+                if (deleteBtn.textContent === 'Excluir') {
+                    deleteBtn.textContent = 'Confirmar?';
+                } else {
                     if (currentBookmark.isDefault) {
                         const removed = loadRemovedDefaults();
                         if (!removed.includes(currentBookmark.name)) { 
@@ -585,6 +589,7 @@
             overlay.openWithBookmark = function(bookmark, element, isDefault = false) {
                 currentBookmark = { ...bookmark };
                 currentElement = element;
+                deleteBtn.textContent = 'Excluir';
                 
                 currentBookmark.isDefault = isDefault;
                 
