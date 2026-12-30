@@ -749,8 +749,9 @@
                 applyTheme(savedTheme);
             }
             
-            themeToggle.addEventListener('mouseenter', startThemePreview);
-            themeToggle.addEventListener('mouseleave', stopThemePreview);
+            // Só com mouse: no toque, a prévia faria o iPhone ignorar o primeiro clique
+            themeToggle.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') startThemePreview(); });
+            themeToggle.addEventListener('pointerleave', stopThemePreview);
             themeToggle.addEventListener('click', () => {
                 stopThemePreview();
                 toggleTheme();
